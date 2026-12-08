@@ -1733,8 +1733,8 @@ footer .brand-mark { width: 24px; height: 24px; font-size: 10px; }
     </a>
     <div class="nav-links">
       <a href="#work">Work</a>
-      <a href="razbelly.html">Razbelly</a>
-      <a href="consulting.html">Consulting</a>
+      <a href="/razbelly">Razbelly</a>
+      <a href="/consulting">Consulting</a>
       <a href="#about">About</a>
       <a href="#contact" class="nav-cta">Get in Touch</a>
     </div>
@@ -1823,7 +1823,7 @@ footer .brand-mark { width: 24px; height: 24px; font-size: 10px; }
       <div class="exp-scroll-wrap">
         <div class="exp-scroll">
 
-          <article class="exp-card" data-link="razbelly.html">
+          <article class="exp-card" data-link="/razbelly">
             <div class="exp-art exp-art-mm">
               <img src="Razbelly%20Logo.png" alt="Razbelly" class="exp-art-img" />
             </div>
@@ -1885,7 +1885,7 @@ footer .brand-mark { width: 24px; height: 24px; font-size: 10px; }
             </p>
           </div>
           <div class="featured-cta-row">
-            <a href="razbelly.html" class="featured-cta">
+            <a href="/razbelly" class="featured-cta">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               About Razbelly
             </a>
@@ -2708,7 +2708,7 @@ footer .brand-mark { width: 24px; height: 24px; font-size: 10px; }
       <span class="modal-tag">Cross-Functional</span>
     </div>
     <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
-      <a href="consulting.html" class="btn btn-primary">View Enterprise Consulting</a>
+      <a href="/consulting" class="btn btn-primary">View Enterprise Consulting</a>
     </div>
   </div>
 </dialog>
@@ -2822,5 +2822,35 @@ footer .brand-mark { width: 24px; height: 24px; font-size: 10px; }
   })();
 </script>
 
+<script>
+  // Clean URLs: scroll to sections without writing #hash into the address bar
+  (function () {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      var target = id === 'top' || id === '' ? document.body : document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (id === 'top' || id === '') {
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      } else {
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+      if (history.replaceState) history.replaceState(null, '', window.location.pathname + window.location.search);
+    });
+    // If someone arrives with a #hash, scroll there and then clean it
+    function cleanHash() {
+      if (!window.location.hash) return;
+      var el = document.getElementById(window.location.hash.slice(1));
+      if (el) el.scrollIntoView({ block: 'start' });
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    cleanHash();
+    window.addEventListener('load', function () { setTimeout(cleanHash, 50); });
+    window.addEventListener('hashchange', cleanHash);
+  })();
+</script>
 </body>
 </html>
